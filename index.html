@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hafsa Sed Ahmed — hxvnl</title>
+<meta name="description" content="Portfolio de Hafsa Sed Ahmed — Étudiante MIAGE, développeuse full-stack et formatrice Python sur Raayeg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12142B;
+    --bg-elevated:#1B1E3D;
+    --bg-elevated-2:#20244A;
+    --border:#2A2E55;
+    --text:#F1F1F8;
+    --text-muted:#9B9EC2;
+    --gold:#E7A03D;
+    --violet:#7C6FF0;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(124,111,240,0.14), transparent 40%),
+      radial-gradient(circle at 85% 0%, rgba(231,160,61,0.10), transparent 45%);
+    pointer-events:none;
+    z-index:0;
+  }
+  a{color:inherit;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:10;
+    backdrop-filter:blur(10px);
+    background:rgba(18,20,43,0.75);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+  .logo{font-family:var(--mono); font-weight:600; font-size:0.95rem; letter-spacing:0.02em; color:var(--gold);}
+  .logo span{color:var(--text-muted);}
+  .navlinks{display:flex; gap:28px; font-family:var(--mono); font-size:0.85rem;}
+  .navlinks a{color:var(--text-muted); text-decoration:none; transition:color .2s;}
+  .navlinks a:hover{color:var(--gold);}
+
+  /* ---------- Hero ---------- */
+  header.hero{padding:88px 0 64px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:0.8rem; color:var(--violet);
+    letter-spacing:0.08em; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px var(--gold); display:inline-block;}
+  h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(2.1rem, 5vw, 3.4rem);
+    line-height:1.12; margin-bottom:14px;
+  }
+  h1 .accent{color:var(--gold);}
+  .role{
+    font-family:var(--body); font-weight:500; color:var(--text-muted);
+    font-size:1.15rem; margin-bottom:34px; max-width:560px;
+  }
+
+  .terminal{
+    margin-top:10px;
+    background:var(--bg-elevated);
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+    max-width:640px;
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px;
+    background:var(--bg-elevated-2);
+    border-bottom:1px solid var(--border);
+  }
+  .dot{width:11px; height:11px; border-radius:50%;}
+  .dot.r{background:#FF5F57;} .dot.y{background:#FEBC2E;} .dot.g{background:#28C840;}
+  .terminal-title{
+    margin-left:8px; font-family:var(--mono); font-size:0.78rem; color:var(--text-muted);
+  }
+  .terminal-body{
+    padding:22px 20px 26px;
+    font-family:var(--mono); font-size:0.92rem;
+    min-height:150px;
+  }
+  .terminal-body .line{margin-bottom:6px; white-space:pre-wrap;}
+  .prompt{color:var(--gold);}
+  .cmd{color:var(--text);}
+  .out{color:var(--text-muted);}
+  .out .hl{color:var(--violet); font-weight:600;}
+  .cursor{
+    display:inline-block; width:8px; height:1.05em; background:var(--gold);
+    vertical-align:text-bottom; margin-left:2px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0;}
+  section + section{border-top:1px solid var(--border);}
+  .section-head{margin-bottom:34px;}
+  .section-tag{
+    font-family:var(--mono); font-size:0.78rem; color:var(--violet);
+    text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px; display:block;
+  }
+  h2{font-family:var(--display); font-size:1.7rem; font-weight:600;}
+
+  .about-text{max-width:660px; color:var(--text-muted); font-size:1.02rem;}
+  .about-text strong{color:var(--text); font-weight:600;}
+  .tags{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
+  .tag{
+    font-family:var(--mono); font-size:0.78rem; color:var(--gold);
+    border:1px solid var(--border); background:var(--bg-elevated);
+    padding:6px 12px; border-radius:999px;
+  }
+
+  /* ---------- Projects ---------- */
+  .projects{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:680px){.projects{grid-template-columns:1fr;}}
+  .card{
+    background:var(--bg-elevated);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:26px;
+    display:flex; flex-direction:column; gap:14px;
+    transition:border-color .2s, transform .2s;
+  }
+  .card:hover{border-color:var(--violet); transform:translateY(-3px);}
+  .card-top{display:flex; align-items:center; justify-content:space-between;}
+  .card-title{font-family:var(--display); font-weight:600; font-size:1.15rem;}
+  .card-icon{
+    width:34px; height:34px; border-radius:8px;
+    background:var(--bg-elevated-2); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold); font-family:var(--mono); font-size:0.85rem;
+  }
+  .card-desc{color:var(--text-muted); font-size:0.95rem; flex-grow:1;}
+  .stack{display:flex; flex-wrap:wrap; gap:6px;}
+  .stack span{
+    font-family:var(--mono); font-size:0.72rem; color:var(--text-muted);
+    border:1px solid var(--border); padding:3px 8px; border-radius:6px;
+  }
+  .card-link{
+    font-family:var(--mono); font-size:0.85rem; color:var(--violet);
+    text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+  }
+  .card-link:hover{color:var(--gold);}
+  .card-link svg{width:14px; height:14px;}
+
+  /* ---------- Teaching ---------- */
+  .teach-card{
+    background:linear-gradient(135deg, var(--bg-elevated), var(--bg-elevated-2));
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:32px;
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .teach-row{display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+  .badge{
+    font-family:var(--mono); font-size:0.75rem; color:var(--bg);
+    background:var(--gold); padding:5px 11px; border-radius:6px; font-weight:600;
+  }
+  .teach-card p{color:var(--text-muted); max-width:600px;}
+  .btn{
+    align-self:flex-start;
+    font-family:var(--mono); font-size:0.85rem; font-weight:600;
+    color:var(--bg); background:var(--gold);
+    padding:11px 20px; border-radius:8px; text-decoration:none;
+    transition:filter .2s;
+  }
+  .btn:hover{filter:brightness(1.1);}
+
+  /* ---------- Footer ---------- */
+  footer{padding:48px 0 64px;}
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+  }
+  .foot-links{display:flex; gap:22px; font-family:var(--mono); font-size:0.85rem;}
+  .foot-links a{color:var(--text-muted); text-decoration:none;}
+  .foot-links a:hover{color:var(--gold);}
+  .foot-note{color:var(--text-muted); font-family:var(--mono); font-size:0.78rem;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .cursor{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">hxvnl<span>.dev</span></div>
+    <div class="navlinks">
+      <a href="#about">À propos</a>
+      <a href="#projects">Projets</a>
+      <a href="#teaching">Enseignement</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Disponible pour opportunités</div>
+    <h1>Hafsa Sed Ahmed<br><span class="accent">— hxvnl</span></h1>
+    <p class="role">Étudiante en dernière année de MIAGE · Développeuse Full-Stack · Formatrice Python sur Raayeg</p>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="terminal-title">hafsa@nouakchott — zsh</span>
+      </div>
+      <div class="terminal-body" id="term">
+        <div class="line"><span class="prompt">$</span> <span class="cmd">whoami</span></div>
+        <div class="line out">Hafsa Sed Ahmed — <span class="hl">MIAGE</span>, FST · Université de Nouakchott</div>
+        <div class="line"><span class="prompt">$</span> <span class="cmd">cat stack.txt</span></div>
+        <div class="line out">React · Spring Boot · MySQL · JWT · Python</div>
+        <div class="line" id="typeline"><span class="prompt">$</span> <span class="cmd" id="typed"></span><span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">01 — À propos</span>
+      <h2>Du cahier des charges au code en production</h2>
+    </div>
+    <p class="about-text">
+      Je termine actuellement ma licence <strong>MIAGE</strong> (Méthodes Informatiques Appliquées
+      à la Gestion des Entreprises) à la Faculté des Sciences et Techniques de l'Université de
+      Nouakchott. Mon travail se situe à l'intersection de l'ingénierie logicielle et des besoins
+      métiers réels : conception d'architectures Full-Stack, modélisation de bases de données et
+      sécurisation des applications. Mon projet de fin d'études, <strong>Nexel</strong>, est une
+      plateforme intégrée de workflow et de communication d'entreprise construite avec React,
+      Spring Boot et MySQL.
+    </p>
+    <div class="tags">
+      <span class="tag">React</span>
+      <span class="tag">Spring Boot</span>
+      <span class="tag">MySQL</span>
+      <span class="tag">Spring Security / JWT</span>
+      <span class="tag">Java</span>
+      <span class="tag">Python</span>
+      <span class="tag">UML</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">02 — Projets</span>
+      <h2>Ce que j'ai construit</h2>
+    </div>
+    <div class="projects">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Nexel</div>
+          <div class="card-icon">{ }</div>
+        </div>
+        <div class="card-desc">
+          Plateforme intégrée de workflow et communication : gestion de projets, planification
+          de masse, messagerie d'équipe. Architecture Full-Stack découplée avec authentification
+          JWT et contrôle d'accès basé sur les rôles (RBAC).
+        </div>
+        <div class="stack">
+          <span>React</span><span>Vite</span><span>Spring Boot</span><span>MySQL</span><span>JWT</span>
+        </div>
+        <a class="card-link" href="https://github.com/hxvnl/nexel" target="_blank" rel="noopener">
+          Voir le dépôt GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">Rapport PFE — Nexel</div>
+          <div class="card-icon">Tex</div>
+        </div>
+        <div class="card-desc">
+          Code source XeLaTeX complet de mon rapport de projet de fin d'études : structure
+          modulaire multi-fichiers, support RTL pour l'arabe (police Amiri, polyglossia),
+          diagrammes TikZ et mise en page personnalisée.
+        </div>
+        <div class="stack">
+          <span>XeLaTeX</span><span>Polyglossia</span><span>TikZ</span>
+        </div>
+        <a class="card-link" href="https://github.com/hxvnl/PFE-Nexel-Rapport-LaTeX" target="_blank" rel="noopener">
+          Voir le dépôt GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">03 — Enseignement</span>
+      <h2>Je transmets aussi ce que j'apprends</h2>
+    </div>
+    <div class="teach-card">
+      <div class="teach-row">
+        <span class="badge">FORMATRICE PYTHON</span>
+        <span style="font-family:var(--mono); color:var(--text-muted); font-size:0.85rem;">Raayeg</span>
+      </div>
+      <p>
+        Je participe en tant que formatrice sur <strong style="color:var(--text)">Raayeg</strong>,
+        une application éducative populaire, où j'anime un cours de programmation Python destiné
+        aux apprenants arabophones.
+      </p>
+      <a class="btn" href="https://community.raayeg.net/app/" target="_blank" rel="noopener">
+        Télécharger l'app Raayeg →
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <div class="foot-links">
+        <a href="https://github.com/hxvnl" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hxvnl/nexel" target="_blank" rel="noopener">Nexel</a>
+        <a href="https://community.raayeg.net/app/" target="_blank" rel="noopener">Raayeg</a>
+      </div>
+      <div class="foot-note">hxvnl · Nouakchott, Mauritanie</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const phrases = [
+    "planification de tâches en masse...",
+    "sécurisation des routes avec Spring Security...",
+    "un cours de Python sur Raayeg..."
+  ];
+  const el = document.getElementById('typed');
+  let pi = 0, ci = 0, deleting = false;
+
+  function tick(){
+    if (!el) return;
+    const current = phrases[pi];
+    if (!deleting){
+      ci++;
+      el.textContent = current.slice(0, ci);
+      if (ci === current.length){
+        deleting = true;
+        setTimeout(tick, 1400);
+        return;
+      }
+    } else {
+      ci--;
+      el.textContent = current.slice(0, ci);
+      if (ci === 0){
+        deleting = false;
+        pi = (pi + 1) % phrases.length;
+      }
+    }
+    setTimeout(tick, deleting ? 35 : 55);
+  }
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced) {
+    tick();
+  } else if (el) {
+    el.textContent = phrases[0];
+  }
+</script>
+
+</body>
+</html>
